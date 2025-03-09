@@ -1,3 +1,4 @@
+import { InvitationStatus } from '@prisma/client';
 import { getSession } from 'next-auth/react';
 
 import prisma from '../../../../prisma';
@@ -47,6 +48,7 @@ const handler = async (req, res) => {
                 some: {
                   email: session.user.email,
                   deletedAt: null,
+                  status: InvitationStatus.ACCEPTED,
                 },
               },
             },
