@@ -12,7 +12,11 @@ const handler = async (req, res) => {
       const slug = req.query.workspaceSlug;
       const workspace = await prisma.workspace.findFirst({
         select: {
-          id: true,
+          domains: {
+            select: {
+              name: true,
+            },
+          },
         },
         where: {
           OR: [
@@ -31,19 +35,15 @@ const handler = async (req, res) => {
           AND: {
             deletedAt: null,
             slug,
+            domains: {
+              every: {
+                deletedAt: null,
+              },
+            },
           },
         },
       });
-      const domains = await prisma.domain.findMany({
-        select: {
-          name: true,
-        },
-        where: {
-          deletedAt: null,
-          workspaceId: workspace.id,
-        },
-      });
-      res.status(200).json({ data: { domains } });
+      res.status(200).json({ data: { domains: workspace?.domains || [] } });
     } else {
       res.status(401).json({ error: 'Unauthorized access' });
     }

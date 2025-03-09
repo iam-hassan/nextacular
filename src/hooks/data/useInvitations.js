@@ -1,6 +1,6 @@
 import useSWR from 'swr';
 
-const useWorkspaces = () => {
+const useInvitations = () => {
   const apiRoute = `/api/workspaces/invitations`;
   const { data, error } = useSWR(`${apiRoute}`);
   return {
@@ -10,4 +10,4 @@ const useWorkspaces = () => {
   };
 };
 
-export default useWorkspaces;
+export default useInvitations;
