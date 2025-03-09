@@ -1,11 +1,13 @@
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 
+import PublicLayout from '../../layouts/PublicLayout';
+
 const Payment = () => {
   const { query } = useRouter();
 
   return (
-    <main className="relative flex flex-col space-y-10 text-gray-800">
+    <PublicLayout>
       <div className="w-full py-5">
         <div className="relative flex flex-col mx-auto space-y-5">
           <div className="flex flex-col items-center justify-center pt-10 pb-5 mx-auto">
@@ -34,7 +36,7 @@ const Payment = () => {
           </div>
         </div>
       </div>
-    </main>
+    </PublicLayout>
   );
 };
 
